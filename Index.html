@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sofia Laurent | Editorial Luxury Portfolio</title>
+  <style>
+    :root{
+      --bg:#f8f2e9;
+      --paper:#fffaf4;
+      --ink:#1f1a17;
+      --muted:#6f665f;
+      --gold:#b58a5a;
+      --gold-soft:#d8bea0;
+      --espresso:#2c231d;
+      --shadow:0 24px 70px rgba(28,20,14,.10);
+      --radius-xl:34px;
+      --radius-lg:24px;
+      --radius-md:18px;
+      --max:1280px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+      color:var(--ink);
+      background:
+        radial-gradient(circle at 12% 10%, rgba(181,138,90,.08), transparent 24%),
+        radial-gradient(circle at 88% 14%, rgba(44,35,29,.06), transparent 20%),
+        linear-gradient(180deg,#fcf8f2 0%, #f8f2e9 42%, #efe4d5 100%);
+    }
+
+    body::before{
+      content:"";
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      background-image:
+        linear-gradient(rgba(31,26,23,.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(31,26,23,.03) 1px, transparent 1px);
+      background-size:48px 48px;
+      mask-image:linear-gradient(180deg, rgba(0,0,0,.16), transparent 82%);
+      z-index:-1;
+    }
+
+    a{text-decoration:none;color:inherit}
+    img{display:block;max-width:100%}
+    .container{width:min(var(--max), calc(100% - 36px));margin:0 auto}
+
+    .nav{
+      position:sticky;top:0;z-index:100;
+      background:rgba(252,248,242,.84);
+      backdrop-filter:blur(14px);
+      border-bottom:1px solid rgba(31,26,23,.06);
+    }
+    .nav-inner{
+      min-height:86px;
+      display:flex;align-items:center;justify-content:space-between;gap:20px;
+    }
+    .brand{display:flex;align-items:center;gap:14px}
+    .brand-mark{
+      width:54px;height:54px;border-radius:18px;display:grid;place-items:center;
+      background:linear-gradient(135deg, var(--espresso), #64503e 60%, var(--gold));
+      color:#fff;font-weight:800;letter-spacing:.08em;box-shadow:var(--shadow);
+    }
+    .brand-copy strong{
+      display:block;font-size:.82rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);
+    }
+    .brand-copy span{display:block;color:var(--muted);font-size:.96rem;margin-top:2px}
+    .nav-links{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+    .nav-links a{
+      padding:11px 15px;border-radius:999px;color:#4f463f;font-size:.95rem;font-weight:600;transition:.26s ease;
+    }
+    .nav-links a:hover{transform:translateY(-2px);background:rgba(31,26,23,.05);color:#18120f}
+
+    h1,h2,h3,h4{margin:0;line-height:1.02}
+    h1,h2{font-family:Georgia,"Times New Roman",serif}
+
+    .hero{padding:42px 0 26px}
+    .hero-grid{display:grid;grid-template-columns:.88fr 1.12fr;gap:24px;align-items:stretch}
+
+    .hero-portrait{
+      border-radius:var(--radius-xl);overflow:hidden;position:relative;min-height:760px;box-shadow:var(--shadow);
+      background:
+        linear-gradient(180deg, rgba(33,26,21,.06), rgba(33,26,21,.34)),
+        url('Sophie.png') center top/cover no-repeat;
+      border:1px solid rgba(255,255,255,.52);
+    }
+    .hero-portrait::after{
+      content:"Editorial Luxury · Germany";
+      position:absolute;left:20px;bottom:20px;padding:10px 14px;border-radius:999px;
+      background:rgba(255,250,244,.88);border:1px solid rgba(31,26,23,.08);
+      color:var(--espresso);font-size:.74rem;letter-spacing:.13em;text-transform:uppercase;
+    }
+
+    .hero-copy{min-height:100%;display:grid;grid-template-rows:auto 1fr auto;gap:18px}
+    .eyebrow{
+      display:inline-flex;align-items:center;gap:10px;padding:10px 16px;border-radius:999px;
+      border:1px solid rgba(181,138,90,.18);background:rgba(181,138,90,.08);
+      color:#886742;font-size:.77rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;
+    }
+    .eyebrow::before{
+      content:"";width:10px;height:10px;border-radius:50%;
+      background:linear-gradient(135deg,var(--gold),var(--gold-soft));
+      box-shadow:0 0 0 5px rgba(181,138,90,.12);
+    }
+
+    .hero-card,.hero-note,.doc-card,.contact-card,.video-card,.text-card,.quote-card{
+      background:rgba(255,250,244,.72);
+      backdrop-filter:blur(16px);
+      border:1px solid rgba(255,255,255,.58);
+      box-shadow:var(--shadow);
+      position:relative;
+      overflow:hidden;
+    }
+    .hero-card,.text-card,.doc-card,.video-card,.contact-card,.quote-card{border-radius:var(--radius-xl);padding:34px}
+    .hero-card{padding:54px}
+    .hero-card::after,.hero-note::after,.doc-card::after,.contact-card::after,.video-card::after,.text-card::after,.quote-card::after{
+      content:"";position:absolute;inset:0;pointer-events:none;
+      background:linear-gradient(135deg, rgba(255,255,255,.34), transparent 26%, rgba(181,138,90,.05) 76%, transparent 100%);
+    }
+    .hero-card h1{
+      font-size:clamp(3.3rem,5.8vw,6.2rem);letter-spacing:-.07em;max-width:8ch;margin:18px 0;
+    }
+    .gradient{
+      background:linear-gradient(90deg,#15100d 0%, #605449 36%, #b58a5a 100%);
+      -webkit-background-clip:text;background-clip:text;color:transparent;
+    }
+    .hero-card p{
+      margin:0 0 28px;color:#5f564e;font-size:1.08rem;line-height:1.9;max-width:60ch;
+    }
+    .cta-row{display:flex;flex-wrap:wrap;gap:12px}
+    .btn{
+      min-height:56px;padding:0 22px;border-radius:18px;display:inline-flex;align-items:center;justify-content:center;gap:10px;
+      border:1px solid transparent;font-weight:700;cursor:pointer;transition:.28s ease;position:relative;z-index:1;
+    }
+    .btn:hover{transform:translateY(-4px)}
+    .btn-primary{background:linear-gradient(135deg,var(--espresso),#5a493d);color:#fff;box-shadow:0 18px 40px rgba(44,35,29,.16)}
+    .btn-secondary{background:rgba(255,255,255,.72);color:#2f251e;border-color:rgba(31,26,23,.08)}
+
+    .hero-note{border-radius:24px;padding:24px;background:linear-gradient(135deg,#2c231d 0%, #5a493d 100%);color:#fff}
+    .hero-note small{display:block;color:#e4c89f;text-transform:uppercase;letter-spacing:.14em;font-size:.76rem;margin-bottom:10px;font-weight:700}
+    .hero-note p{margin:0;color:#f4ece1;line-height:1.82}
+
+    section{padding:18px 0 34px;scroll-margin-top:100px}
+    .section-head{display:flex;justify-content:space-between;align-items:end;gap:18px;margin-bottom:22px}
+    .section-head h2{font-size:clamp(2.15rem,3vw,3.35rem);letter-spacing:-.06em;margin-bottom:8px}
+    .section-head p{margin:0;color:var(--muted);max-width:76ch;line-height:1.84}
+
+    .editorial-grid,.story-grid,.docs-grid,.video-grid,.contact-grid{display:grid;gap:22px}
+    .editorial-grid{grid-template-columns:1.04fr .96fr}
+    .story-grid{grid-template-columns:.92fr 1.08fr}
+    .docs-grid{grid-template-columns:repeat(2,1fr)}
+    .video-grid{grid-template-columns:.94fr 1.06fr}
+    .contact-grid{grid-template-columns:1fr 1fr}
+
+    .lead{font-size:1.07rem;line-height:1.92;color:#544b44}
+    .mini-list{display:grid;gap:14px;margin-top:24px}
+    .mini-item{
+      padding:18px 18px 18px 22px;border-left:2px solid rgba(181,138,90,.34);
+      background:rgba(255,255,255,.44);border-radius:0 18px 18px 0;
+    }
+    .mini-item strong{display:block;margin-bottom:6px}
+    .mini-item p{margin:0;color:var(--muted);line-height:1.76}
+
+    .quote-card{
+      background:linear-gradient(135deg,#1f1a17 0%, #473a30 100%);
+      color:#fff;
+    }
+    .quote-card::before{
+      content:"";position:absolute;inset:auto -40px -40px auto;width:190px;height:190px;border-radius:50%;
+      background:radial-gradient(circle, rgba(181,138,90,.24), transparent 72%);
+    }
+    .quote-card blockquote{margin:0 0 18px;font-family:Georgia,"Times New Roman",serif;font-size:1.48rem;line-height:1.54;max-width:17ch}
+    .quote-card p{margin:0;color:#efe6db;line-height:1.82}
+
+    .story-left{display:grid;gap:22px}
+    .story-img,.story-img-wide{
+      border-radius:30px;overflow:hidden;position:relative;min-height:320px;box-shadow:var(--shadow);
+      border:1px solid rgba(255,255,255,.5);background-size:cover;background-position:center;transition:.28s ease;
+    }
+    .story-img:hover,.story-img-wide:hover{transform:translateY(-5px)}
+    .story-img::after,.story-img-wide::after{
+      content:"";position:absolute;inset:0;background:linear-gradient(180deg, rgba(31,26,23,.08), rgba(31,26,23,.36));
+    }
+    .story-img > div,.story-img-wide > div{
+      position:absolute;left:18px;right:18px;bottom:18px;z-index:1;background:rgba(255,250,244,.76);
+      backdrop-filter:blur(10px);border-radius:20px;padding:18px;border:1px solid rgba(255,255,255,.56);
+    }
+    .story-img h3,.story-img-wide h3{font-size:1.08rem;margin-bottom:8px}
+    .story-img p,.story-img-wide p{margin:0;color:#554c45;line-height:1.72}
+    .story-img-wide{min-height:640px;background-image:linear-gradient(180deg, rgba(31,26,23,.08), rgba(31,26,23,.22)), url('2.png')}
+
+    .text-card small,.doc-card small,.video-card small,.contact-card small{
+      display:block;color:#8b6d47;text-transform:uppercase;letter-spacing:.14em;font-size:.75rem;margin-bottom:10px;font-weight:700;
+    }
+    .text-card h3,.doc-card h3,.video-card h3,.contact-card h3{font-size:1.2rem;margin-bottom:10px}
+    .text-card p,.doc-card p,.video-card p,.contact-card p{margin:0;color:var(--muted);line-height:1.82}
+
+    .doc-actions{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0 18px}
+    .doc-preview{
+      border-radius:20px;overflow:hidden;border:1px solid rgba(31,26,23,.08);background:#fff;box-shadow:0 14px 34px rgba(28,20,14,.06);
+    }
+    .doc-preview iframe{width:100%;height:320px;border:0}
+
+    .video-shell{
+      aspect-ratio:16/9;border-radius:28px;overflow:hidden;position:relative;
+      background:linear-gradient(135deg,#2a221c 0%, #5a493d 100%);box-shadow:var(--shadow);
+    }
+    .video-shell video{width:100%;height:100%;object-fit:cover;display:block}
+    .video-shell::before{
+      content:"Cinematic Background";position:absolute;top:18px;left:18px;padding:9px 13px;border-radius:999px;
+      background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.16);color:#fff;font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;
+      z-index:2;
+    }
+
+    .contact-list{display:grid;gap:14px;margin-top:18px}
+    .contact-row{padding:18px;border-radius:20px;background:rgba(255,255,255,.44);border:1px solid rgba(31,26,23,.07)}
+    .contact-row strong{display:block;margin-bottom:6px}
+    .contact-row span{color:var(--muted)}
+
+    .magnetic-wrapper{display:inline-block}
+    .magnetic-btn{
+      display:inline-block;padding:16px 28px;border-radius:16px;background:linear-gradient(135deg,#d8bea0,#b58a5a);
+      color:#1f1a17;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+      box-shadow:0 12px 30px rgba(0,0,0,.25);transition:transform .2s ease;
+    }
+
+    footer{padding:10px 0 44px;color:var(--muted)}
+    .footer-box{display:flex;justify-content:space-between;gap:16px;border-top:1px solid rgba(31,26,23,.08);padding-top:18px;font-size:.95rem}
+
+    @media (max-width:1060px){
+      .hero-grid,.editorial-grid,.story-grid,.docs-grid,.video-grid,.contact-grid{grid-template-columns:1fr}
+      .hero-portrait,.story-img-wide{min-height:540px}
+    }
+    @media (max-width:760px){
+      .nav-inner,.footer-box{flex-direction:column;align-items:flex-start}
+      .hero-card,.text-card,.doc-card,.video-card,.contact-card,.quote-card{padding:26px}
+      .nav-links{justify-content:flex-start}
+      .hero-card h1{font-size:clamp(2.8rem,12vw,4.4rem)}
+      .hero-portrait,.story-img-wide{min-height:420px}
+      .doc-preview iframe{height:260px}
+    }
+  </style>
+</head>
+<body>
+  <div class="nav">
+    <div class="container nav-inner">
+      <div class="brand">
+        <div class="brand-mark">SL</div>
+        <div class="brand-copy">
+          <strong>Sofia Laurent</strong>
+          <span>Business & Marketing Specialist</span>
+        </div>
+      </div>
+      <nav class="nav-links">
+        <a href="#profil">Profile</a>
+        <a href="#bildung">Education</a>
+        <a href="#story">Story</a>
+        <a href="#dokumente">Documents</a>
+        <a href="#video">Video</a>
+        <a href="#kontakt">Contact</a>
+      </nav>
+    </div>
+  </div>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-grid">
+        <div class="hero-portrait"></div>
+
+        <div class="hero-copy">
+          <div class="hero-card">
+            <div class="eyebrow">Editorial Luxury Portfolio</div>
+            <h1><span class="gradient">Business & Marketing</span><br>Spezialistin</h1>
+            <p>
+              A high-quality professional portfolio designed for international opportunities — built as an elegant personal presentation rather than a standard template. The focus is on presence, clarity, impact, and a refined presentation of application materials.
+            </p>
+            <div class="cta-row">
+              <a class="btn btn-primary" href="Sofia Laurent.pdf" download>Download CV</a>
+              <a class="btn btn-secondary" href="Sofia_Laurent_Cover_Letter.pdf" download>Download Cover Letter</a>
+            </div>
+          </div>
+
+          <div class="hero-note">
+            <small>Portfolio Concept</small>
+            <p>
+              This concept is built on an editorial luxury aesthetic: refined typography, calm visual language,
+              elegant composition, and a premium feel that stands apart from standard portfolio templates.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="profil">
+      <div class="section-head">
+        <div>
+          <h2>Profile</h2>
+          <p>A strong introduction focused on impact, motivation, and professional positioning.</p>
+        </div>
+      </div>
+
+      <div class="editorial-grid">
+        <div class="text-card">
+          <p class="lead">
+            Sofia Laurent represents a modern, structured, and compelling professional presence. This profile combines analytical thinking, strong communication skills, and a clear understanding of professional positioning in an international business environment.
+          </p>
+
+          <div class="mini-list">
+            <div class="mini-item">
+              <strong>Clear Positioning</strong>
+              <p>Professional, refined, and high-quality — ideal for recruiters who value immediate clarity and credibility.</p>
+            </div>
+            <div class="mini-item">
+              <strong>Strategic Presence</strong>
+              <p>Focused on business development, marketing, communication, and structured collaboration.</p>
+            </div>
+            <div class="mini-item">
+              <strong>Germany-ready</strong>
+              <p>The design remains elegant while being fully suitable for credible international applications.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="quote-card">
+          <blockquote>“A strong application doesn’t begin with noise, but with clarity, confidence, and trust.”</blockquote>
+          <p>
+            The visual structure follows a luxury editorial logic: strong visuals, generous spacing, refined typography, and a curated presentation that feels more premium than a standard template.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="bildung">
+      <div class="section-head">
+        <div>
+          <h2>Education & Certifications</h2>
+          <p>Academic background and relevant training in business and international development.</p>
+        </div>
+      </div>
+
+      <div class="editorial-grid">
+        <div class="text-card">
+          <div class="mini-list">
+            <div class="mini-item">
+              <strong>Bachelor of Business Administration</strong>
+              <p>Graduated in Morocco · 2024</p>
+            </div>
+            <div class="mini-item">
+              <strong>Supply Chain Management (Coursera)</strong>
+              <p>Currently pursuing training focused on operations, logistics, and analytics</p>
+            </div>
+            <div class="mini-item">
+              <strong>TEFL Certificate</strong>
+              <p>Obtained in 2026 · International communication skills</p>
+            </div>
+            <div class="mini-item">
+              <strong>Chinese Language Studies</strong>
+              <p>Study period in China · language and cross-cultural experience</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="quote-card">
+          <blockquote>„Continuous learning is the key to international growth.“</blockquote>
+          <p>
+            The combination of academic background, continuous training, and international experience strengthens the ability to adapt quickly to new markets and professional environments.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="story">
+      <div class="section-head">
+        <div>
+          <h2>Professional Story</h2>
+          <p>This section presents a visual narrative of presence, collaboration, and impact.</p>
+        </div>
+      </div>
+
+      <div class="story-grid">
+        <div class="story-left">
+          <div class="story-img" style="background-image:linear-gradient(180deg, rgba(31,26,23,.08), rgba(31,26,23,.24)), url('1.png');">
+            <div>
+              <h3>Meetings & Collaboration</h3>
+              <p>Active participation in meetings, structured note-taking, and clear team communication.</p>
+            </div>
+          </div>
+
+          <div class="story-img" style="background-image:linear-gradient(180deg, rgba(31,26,23,.08), rgba(31,26,23,.24)), url('3.png');">
+            <div>
+              <h3>Daily Work & Coordination</h3>
+              <p>Consistent presence in daily operations, clear communication, and professional conduct.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="story-img-wide">
+          <div>
+            <h3>Presentation & Impact</h3>
+            <p>
+              This scene introduces a clear business context into the portfolio: competent, visually strong, and aligned with a high-quality professional presentation.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="dokumente">
+      <div class="section-head">
+        <div>
+          <h2>Documents</h2>
+          <p>The two core application documents are embedded directly and remain part of the overall premium presentation.</p>
+        </div>
+      </div>
+
+      <div class="docs-grid">
+        <div class="doc-card">
+          <small>Document 01</small>
+          <h3>CV</h3>
+          <p>The CV is embedded here and can be downloaded directly.</p>
+          <div class="doc-actions">
+            <a class="btn btn-primary" href="Sofia Laurent.pdf" download>Download PDF</a>
+          </div>
+          <div class="doc-preview">
+            <iframe src="Sofia Laurent.pdf" title="CV Vorschau"></iframe>
+          </div>
+        </div>
+
+        <div class="doc-card">
+          <small>Document 02</small>
+          <h3>Cover Letter</h3>
+          <p>The cover letter is also embedded and presented in the same high-quality format.</p>
+          <div class="doc-actions">
+            <a class="btn btn-primary" href="Sofia_Laurent_Cover_Letter.pdf" download>Download PDF</a>
+          </div>
+          <div class="doc-preview">
+            <iframe src="Sofia_Laurent_Cover_Letter.pdf" title="Cover Letter Preview"></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="video">
+      <div class="section-head">
+        <div>
+          <h2>Video Section</h2>
+          <p>This section is prepared as a cinematic background and will run once your video file is added.</p>
+        </div>
+      </div>
+
+      <div class="video-grid">
+        <div class="video-shell">
+          <video autoplay muted loop playsinline poster="Sophie.png">
+            <source src="video.mp4" type="video/mp4">
+          </video>
+        </div>
+
+        <div class="video-card">
+          <small>Cinematic Background</small>
+          <h3>Autoplay Luxury Presentation</h3>
+          <p>
+            This section is prepared for an autoplaying, muted background video. Simply place <strong>video.mp4</strong> in the same folder as the HTML file.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="kontakt">
+      <div class="section-head">
+        <div>
+          <h2>Contact & Final Section</h2>
+          <p>A direct contact section with clear information and a strong final call to action.</p>
+        </div>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-card">
+          <small>Contact</small>
+          <h3>Sofia Laurent</h3>
+          <p>For applications or inquiries, you can contact me directly via email or phone.</p>
+
+          <div class="contact-list">
+            <div class="contact-row">
+              <strong>Email</strong>
+              <span>sofia.laurent@email.com</span>
+            </div>
+            <div class="contact-row">
+              <strong>Phone</strong>
+              <span>+49 123 456789</span>
+            </div>
+            <div class="contact-row">
+              <strong>Location</strong>
+              <span>Berlin, Germany</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-card" style="background:linear-gradient(135deg,#1f1a17 0%, #4a3b31 100%); color:#fff; display:flex; flex-direction:column; justify-content:space-between;">
+          <div>
+            <small style="color:#e4c89f;">Style Direction</small>
+            <h3>Editorial Luxury</h3>
+            <p style="color:#efe6db;">
+              An elegant and high-quality presentation with clear structure and strong professional impact for international opportunities.
+            </p>
+          </div>
+
+          <div style="margin-top:30px;">
+            <div class="magnetic-wrapper">
+              <a href="mailto:sofia.laurent@email.com" class="magnetic-btn">✉ Get in Touch</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="footer-box">
+        <span>Sofia Laurent · Editorial Luxury Portfolio</span>
+        <span>Classic premium presentation for international markets</span>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    const btn = document.querySelector(".magnetic-btn");
+    document.addEventListener("mousemove", (e) => {
+      if (!btn) return;
+      const rect = btn.getBoundingClientRect();
+      const x = e.clientX - (rect.left + rect.width / 2);
+      const y = e.clientY - (rect.top + rect.height / 2);
+      const distance = Math.sqrt(x*x + y*y);
+
+      if(distance < 120){
+        btn.style.transform = `translate(${x*0.25}px, ${y*0.25}px)`;
+      } else {
+        btn.style.transform = "translate(0,0)";
+      }
+    });
+  </script>
+</body>
+</html>
